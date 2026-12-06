@@ -1,28 +1,34 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:cita255final"
              x:Class="cita255final.MainPage">
 
     <ScrollView>
+        <VerticalStackLayout>
+
+            
+
         <Grid
             RowDefinitions="auto, auto, auto"
             ColumnDefinitions="300, 200">
-            
-            <Label
+
+            <local:GameListView
+                x:Name="GameListView"
                 Grid.Row="0"
-                Grid.Column="0"
-                
-                HorizontalOptions="Center"
-                Text="Hello, World!"
-                FontSize="32"
-                />
+                Grid.Column="0"/>
+
+            <Button
+                Grid.Row="0"
+                Grid.Column="1"
+                Text="Add Game"
+                WidthRequest="100"
+                Clicked="AddGame"/>
 
             <Button
                 Grid.Row="1"
                 Grid.Column="1"
-                WidthRequest="100"
+                WidthRequest="75"
                 Text="Details" 
-                
                 HorizontalOptions="Fill" /> 
 
             <Button
@@ -31,9 +37,10 @@
                 x:Name="CounterBtn"
                 Text="Achievements" 
                 WidthRequest="125"
-                Clicked="OnCounterClicked"
+                
                 Padding="10" />
         </Grid>
+        </VerticalStackLayout>
     </ScrollView>
-
+    
 </ContentPage>

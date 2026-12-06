@@ -1,0 +1,51 @@
+<ContentPage x:Class="cita255final.AddGamePage"
+             Title="AddGamePage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Grid
+    RowDefinitions="auto, auto, auto"
+    ColumnDefinitions="*, *, *"
+        Padding="5"
+        ColumnSpacing="5"
+        RowSpacing="5">
+        
+        <Entry
+        Grid.Row="0"
+        Grid.Column="0"
+        x:Name="gameTitle"
+        Placeholder="Game Title">
+
+        </Entry>
+        <Entry
+        Grid.Row="0"
+        Grid.Column="1"
+        x:Name="hoursPlayed"
+        Placeholder="Hours Played">
+
+        </Entry>
+        <Entry
+        Grid.Row="0"
+        Grid.Column="2"
+        x:Name="achEarned"
+        Placeholder="Achievements Earned"    
+        Keyboard="Numeric">
+        </Entry>
+
+        <Entry
+        Grid.Row="1"
+        Grid.Column="2"
+        x:Name="achTotal"
+        Placeholder="Achievements Total"    
+        Keyboard="Numeric">
+        </Entry>
+
+        <Button
+        Grid.Row="2"
+        Grid.Column="1"
+        Clicked="AddNewGame"
+        Text="Add Game"/>
+
+
+    </Grid>
+</ContentPage>
