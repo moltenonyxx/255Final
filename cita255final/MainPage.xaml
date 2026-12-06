@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="cita255final.MainPage">
+
+    <ScrollView>
+        <Grid
+            RowDefinitions="auto, auto, auto"
+            ColumnDefinitions="300, 200">
+            
+            <Label
+                Grid.Row="0"
+                Grid.Column="0"
+                
+                HorizontalOptions="Center"
+                Text="Hello, World!"
+                FontSize="32"
+                />
+
+            <Button
+                Grid.Row="1"
+                Grid.Column="1"
+                WidthRequest="100"
+                Text="Details" 
+                
+                HorizontalOptions="Fill" /> 
+
+            <Button
+                Grid.Row="2"
+                Grid.Column="1"
+                x:Name="CounterBtn"
+                Text="Achievements" 
+                WidthRequest="125"
+                Clicked="OnCounterClicked"
+                Padding="10" />
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
