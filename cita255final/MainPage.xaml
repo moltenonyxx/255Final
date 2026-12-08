@@ -3,44 +3,39 @@
              xmlns:local="clr-namespace:cita255final"
              x:Class="cita255final.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout>
 
-            
 
-        <Grid
-            RowDefinitions="auto, auto, auto"
-            ColumnDefinitions="300, 200">
 
-            <local:GameListView
-                x:Name="GameListView"
-                Grid.Row="0"
-                Grid.Column="0"/>
+
+
+    <Grid
+        RowDefinitions="auto, auto, auto"
+        ColumnDefinitions="300, 200">
+
+        <local:GameListView
+            x:Name="GameListView"
+            Grid.Row="0"
+            Grid.Column="0"/>
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Grid.Column="1"
+            Spacing="10">
 
             <Button
-                Grid.Row="0"
-                Grid.Column="1"
                 Text="Add Game"
                 WidthRequest="100"
                 Clicked="AddGame"/>
 
             <Button
-                Grid.Row="1"
-                Grid.Column="1"
-                WidthRequest="75"
-                Text="Details" 
-                HorizontalOptions="Fill" /> 
+                Text="Remove Game"
+                WidthRequest="125"
+                Clicked="DeleteGame"/>
 
             <Button
-                Grid.Row="2"
-                Grid.Column="1"
-                x:Name="CounterBtn"
                 Text="Achievements" 
                 WidthRequest="125"
-                
-                Padding="10" />
-        </Grid>
+                Clicked="GameAch"/>
         </VerticalStackLayout>
-    </ScrollView>
-    
+    </Grid>
 </ContentPage>

@@ -9,6 +9,7 @@
             Routing.RegisterRoute("mainpage", typeof(MainPage));
 
             Routing.RegisterRoute("addgame", typeof(AddGamePage));
+            Routing.RegisterRoute("detailpage", typeof(AchDetailPage));
         }
     }
 }

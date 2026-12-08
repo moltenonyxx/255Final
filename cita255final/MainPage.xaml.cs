@@ -1,22 +1,27 @@
 ﻿using System.Collections.ObjectModel;
 using System.Text.Json;
-using static cita255final.GameList;
 
 namespace cita255final
 {
     public partial class MainPage : ContentPage
     {
-        public ObservableCollection<GameList> VideoGameCollection { get; } = new ObservableCollection<GameList>();
+
+        
+        public ObservableCollection<GameList> VideoGameCollection => GameStorage.VideoGameCollection;
 
         GameList selectedGame;
 
         public MainPage()
         {
             InitializeComponent();
-            Load();
+            BindingContext = this;
+
+            System.Diagnostics.Debug.WriteLine($"Games in storage: {GameStorage.VideoGameCollection.Count}");
+
+            
         }
 
-        private void OnQuestSelected(object sender, SelectionChangedEventArgs e)
+        private void OnGameSelected(object sender, SelectionChangedEventArgs e)
         {
             selectedGame = e.CurrentSelection.FirstOrDefault() as GameList;
         }
@@ -26,22 +31,38 @@ namespace cita255final
             await Shell.Current.GoToAsync("addgame");
         }
 
-        string path = Path.Combine(FileSystem.AppDataDirectory, "games.json");
-
-        void Save()
+        private async void DeleteGame(object sender, EventArgs e)
         {
-            string json = JsonSerializer.Serialize(VideoGameCollection);
-            File.WriteAllText(path, json);
+            GameList selectedGame = GameListView.SelectedGame;
+            if (selectedGame == null)
+            {
+                DisplayAlertAsync("Nothing Selected", "Please select a Game", "OK");
+                return;
+            }
+
+            bool answer = await DisplayAlertAsync("Delete Game", $"Are you sure you want to delete {selectedGame.Title}?", "Yes", "No");
+            if (answer)
+            {
+                GameStorage.VideoGameCollection.Remove(selectedGame);
+                GameStorage.Save();
+                GameListView.SelectedGame = null;
+                GameListView.GameCollection.SelectedItem = null;
+            }
         }
 
-        void Load()
+        private async void GameAch(object sender, EventArgs e)
         {
-            if (!File.Exists(path)) return;
-            string json = File.ReadAllText(path);
-            List<GameList> saved =
-            JsonSerializer.Deserialize<List<GameList>>(json);
-            foreach (GameList q in saved)
-                VideoGameCollection.Add(q);
+            GameList picked = GameListView.SelectedGame;
+
+            if (picked == null)
+            {
+                DisplayAlertAsync("Nothing Selected", "Please select a Game", "OK");
+                return;
+            }
+
+            int index = GameStorage.VideoGameCollection.IndexOf(picked);
+
+            await Shell.Current.GoToAsync($"detailpage?indexProperty={index}");
         }
     }
 }

@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
     
     <CollectionView x:Name="GameCollection"
+                    x:FieldModifier="public"
          ItemsSource="{Binding VideoGameCollection}"
          SelectionMode="Single"
          SelectionChanged="OnGameSelected">

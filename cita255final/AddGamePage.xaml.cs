@@ -5,7 +5,7 @@ namespace cita255final;
 
 public partial class AddGamePage : ContentPage 
 {
-    public ObservableCollection<GameList> VideoGameCollection { get; } = new ObservableCollection<GameList>();
+    
 
 	public AddGamePage()
 	{
@@ -35,20 +35,14 @@ public partial class AddGamePage : ContentPage
             return;
         }
         GameList NewGame = new GameList { Title = Title, Hours = Hours, AchievementsEarned = Earned, AchievementsTotal = Total};
-        VideoGameCollection.Add(NewGame);
-        Save();
-        gameTitle.Text = null;
-        hoursPlayed.Text = null;
-        achEarned.Text = null;
-        achTotal.Text = null;
+        GameStorage.VideoGameCollection.Add(NewGame);
+        GameStorage.Save();
+        await DisplayAlertAsync("debug,", $"Games saved:{GameStorage.VideoGameCollection.Count}", "ok");
+        gameTitle.Text = "";
+        hoursPlayed.Text = "";
+        achEarned.Text = "";
+        achTotal.Text = "";
         await Shell.Current.GoToAsync("mainpage");
     }
 
-    string path = Path.Combine(FileSystem.AppDataDirectory, "games.json");
-
-    void Save()
-    {
-        string json = JsonSerializer.Serialize(VideoGameCollection);
-        File.WriteAllText(path, json);
-    }
 }
